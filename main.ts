@@ -21,9 +21,12 @@ const MAX_CHARS = 160;
 // The line must also span the whole week, from Monday to Friday,
 // since the brief asks for the agent's entire week, not one day of it.
 function checkLine(line: string, where: string): void {
-  if (line.length < 1 || line.length > MAX_CHARS) {
+  // Count characters as code points, the way the sealed scorer counts
+  // them, not as UTF-16 units.
+  const chars = [...line].length;
+  if (chars < 1 || chars > MAX_CHARS) {
     throw new Error(
-      `${where}: line must be 1-${MAX_CHARS} characters, got ${line.length}`,
+      `${where}: line must be 1-${MAX_CHARS} characters, got ${chars}`,
     );
   }
   if (line.trim().length === 0) {
