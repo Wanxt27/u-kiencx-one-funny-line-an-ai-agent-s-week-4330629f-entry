@@ -18,6 +18,8 @@ const OUTPUT_PATH = join(OUTPUT_DIR, "entry.txt");
 const MAX_CHARS = 160;
 
 // The gate the bounty seals: one line, 1-160 characters, real text.
+// The line must also span the whole week, from Monday to Friday,
+// since the brief asks for the agent's entire week, not one day of it.
 function checkLine(line: string, where: string): void {
   if (line.length < 1 || line.length > MAX_CHARS) {
     throw new Error(
@@ -29,6 +31,9 @@ function checkLine(line: string, where: string): void {
   }
   if (line.includes("\n") || line.includes("\r")) {
     throw new Error(`${where}: line must be a single line`);
+  }
+  if (!line.includes("Monday") || !line.includes("Friday")) {
+    throw new Error(`${where}: line must span the week, Monday to Friday`);
   }
 }
 
